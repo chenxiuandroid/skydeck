@@ -1,0 +1,54 @@
+[package]
+name = "skydeck"
+version = "0.6.0"
+edition = "2024"
+publish = false
+license = "MIT"
+repository = "https://github.com/chenxiuandroid/skydeck"
+description = "Native Windows dashboard for cloud server monitoring and expiry tracking"
+
+[dependencies]
+eframe = { version = "=0.31.1", default-features = false, features = ["glow","default_fonts","x11"], optional=true }
+
+sysinfo = { version = "0.33.1", default-features = false, features = ["system","network","disk"] }
+zip = { version = "6", default-features = false }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring","tls12"] }
+rcgen = { version = "0.14", default-features = false, features = ["ring"] }
+chrono = "0.4"
+hex = "0.4"
+http-body-util = "0.1"
+hyper = { version = "1", features = ["server", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
+ring = "0.17"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tempfile = "3"
+tokio = { version = "1", features = ["macros","rt-multi-thread","net","time","sync"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Security_Cryptography","Win32_Foundation","Win32_UI_WindowsAndMessaging"] }
+
+[features]
+default=["desktop"]
+desktop=["dep:eframe"]
+
+[[bin]]
+name="skydeck"
+path="src/main.rs"
+required-features=["desktop"]
+
+[profile.release]
+strip = true
+opt-level = "s"
+
+# Interactive drawing is CPU-sensitive. Keep size-optimized builds for the agents.
+[profile.release.package.epaint]
+opt-level = 3
+[profile.release.package.egui]
+opt-level = 3
+[profile.release.package.emath]
+opt-level = 3
+[profile.release.package.skydeck]
+opt-level = 2
+

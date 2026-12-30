@@ -1,0 +1,24 @@
+# Rust build products and local packaging
+/target/
+/bundle/
+*.exe
+*.pdb
+*.zip
+/agent-linux
+/skydeck-agent
+
+# Local inventory, cloud credentials and pairing material
+.env
+.env.*
+*.json
+*.json.*
+*.vault
+*.vault.*
+*.key
+*.pem
+*.pfx
+*.lock
+!/Cargo.lock
+*.bak
+*.tmp
+*.log
